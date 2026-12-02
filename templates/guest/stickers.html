@@ -1,0 +1,123 @@
+<!-- 
+    Autor:      Dušica Tasić
+    Kreirano:   14.04.2026.
+
+    Izmene:     Sofija Jovanović
+    Datum:      14.06.2026.
+    Opis:       Prilagođavanje stranice za Django templates,
+                dodavanje URL rutiranja i autentikacije.
+
+    Izmene:     Sofija Jovanović
+    Datum:      08.07.2026.
+    Opis:       Implementacija dinamičkog prikaza stikera za
+                neulogovanog korisnika.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Stickers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/stickers.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/sticker-grid.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Logo">
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="nav">
+        <a href="{% url 'guest_stickers' %}" class="active">Stickers</a>
+        <a href="{% url 'guest_dashboard' %}">Game</a>
+        <a href="{% url 'guest_leaderboard' %}">Leaderboard</a>
+    </div>
+
+    <div class="main">
+    <div class="sticker-box">
+        <h2>My sticker collection</h2>
+        <hr>
+
+        <h3 style="color: white;">Common</h3>
+        <hr style="border-color: white;">
+        <div class="sticker-container">
+            {% for sticker in common_stickers %}
+                <div class="sticker-cart common">
+                    <div class="img-wrapper">
+                        <img src="{% static 'images/' %}{{ sticker.src }}" class="missing-sticker">
+                    </div>
+                    <div class="info">
+                        <div>Name: {{ sticker.name }}</div>
+                        <div>Collection: {{ sticker.collection.name }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="color: white;">No common stickers.</p>
+            {% endfor %}
+        </div>
+
+        <h3 style="color: royalblue;">Rare</h3>
+        <hr style="border-color: royalblue;">
+        <div class="sticker-container">
+            {% for sticker in rare_stickers %}
+                <div class="sticker-cart rare">
+                    <div class="img-wrapper">
+                        <img src="{% static 'images/' %}{{ sticker.src }}" class="missing-sticker">
+                    </div>
+                    <div class="info">
+                        <div>Name: {{ sticker.name }}</div>
+                        <div>Collection: {{ sticker.collection.name }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="color: white;">No rare stickers.</p>
+            {% endfor %}
+
+        </div>
+
+        <h3 style="color: rebeccapurple;">Epic</h3>
+        <hr style="border-color: rebeccapurple;">
+        <div class="sticker-container">
+            {% for sticker in epic_stickers %}
+                <div class="sticker-cart epic">
+                    <div class="img-wrapper">
+                        <img src="{% static 'images/' %}{{ sticker.src }}" class="missing-sticker">
+                    </div>
+                    <div class="info">
+                        <div>Name: {{ sticker.name }}</div>
+                        <div>Collection: {{ sticker.collection.name }}</div>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="color: white;">No epic stickers.</p>
+            {% endfor %}
+
+
+        </div>
+    </div>
+
+    <div id="image-preview">
+        <img id="preview-img">
+    </div>
+
+    <footer>
+        <a>guest</a>
+        <a href="{% url 'index' %}">Exit &#x2B90;</a>
+    </footer>
+
+    <script src="{% static 'js/stars.js' %}"></script>
+    <script src="{% static 'js/imagePreview.js' %}"></script>
+    </div>
+
+</body>
+</html>
